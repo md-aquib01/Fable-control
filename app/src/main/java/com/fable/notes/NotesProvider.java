@@ -43,6 +43,10 @@ public final class NotesProvider extends ContentProvider {
                 if (extras != null) NoteStore.setDone(c, extras.getLong("id"), extras.getInt("idx"), extras.getBoolean("d"));
                 NoteStore.refreshWidgets(c);
                 break;
+            case "sync":
+                // pull the computer's changes now (runs on a binder thread; the launcher calls it off its main thread)
+                if (Sync.on(c)) Sync.run(c);
+                break;
             default:
                 throw new IllegalArgumentException("Unknown method");
         }
