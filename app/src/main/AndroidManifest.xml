@@ -4,6 +4,12 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Only apps signed with this app's key (Fable Launcher) may read or edit notes. -->
+    <permission
+        android:name="com.fable.notes.permission.NOTES"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.fable.notes.permission.NOTES" />
+
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
@@ -48,5 +54,11 @@
             android:name=".SyncJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <provider
+            android:name=".NotesProvider"
+            android:authorities="com.fable.notes.provider"
+            android:exported="true"
+            android:permission="com.fable.notes.permission.NOTES" />
     </application>
 </manifest>
